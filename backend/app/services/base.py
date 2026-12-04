@@ -87,8 +87,8 @@ class BaseModuleService:
         entry["status"] = target
         entry["pending"] = target not in ("已确认", self.STATUS_ORDER[-1])
         entry["abnormal"] = action in self.NEGATIVE_ACTIONS
-        self.after_action(entry, action)
-        return entry, f"{self.ENTITY}已{action}"
+        note = self.after_action(entry, action) or ""
+        return entry, f"{self.ENTITY}已{action}{note}"
 
     def domain_snapshot(self) -> dict[str, Any]:
         """返回本模块的状态统计与业务对象，供其他模块读取。"""
@@ -111,4 +111,4 @@ class BaseModuleService:
         pass
 
     def after_action(self, entry, action):
-        pass
+        return ""
